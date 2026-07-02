@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>危險性機械新制納管 — 預約申請登錄表</title>
+<meta name="description" content="吊重能力未滿3公噸的塔吊及附掛搭乘設備之移動式起重機預約申請登錄表">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #16324f;
+    --navy-2: #1d4568;
+    --amber: #f5a623;
+    --amber-dark: #d98c0a;
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --line: #dde5ee;
+    --text: #253546;
+    --muted: #6b7d90;
+    --danger: #d64545;
+    --ok: #2e9e5b;
+    --r-north: #3d7dd8;
+    --r-central: #2fa47c;
+    --r-south: #e07a3f;
+    --r-east: #8a63c9;
+    --r-island: #4aa3b8;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(22,50,79,.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── Header ─────────────────────────── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #24557e 100%);
+    color: #fff;
+    padding: 34px 0 30px;
+    border-bottom: 5px solid var(--amber);
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--amber);
+    color: #3a2a00;
+    font-weight: 700;
+    font-size: .8rem;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: .05em;
+  }
+  header h1 { font-size: 1.35rem; font-weight: 900; line-height: 1.5; }
+  header .sub { margin-top: 10px; font-size: .92rem; color: #cfe0f0; }
+
+  /* ── Notice card ────────────────────── */
+  .notice {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--amber);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin: 22px 0;
+    font-size: .92rem;
+    color: #44566b;
+  }
+  .notice strong { color: var(--navy); }
+  .notice details summary {
+    cursor: pointer; color: var(--navy); font-weight: 700; margin-top: 8px;
+    user-select: none;
+  }
+  .notice details p { margin-top: 8px; }
+
+  /* ── Card / question blocks ─────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .q-title { font-weight: 700; font-size: 1.02rem; color: var(--navy); }
+  .q-title .req { color: var(--danger); margin-left: 4px; }
+  .q-hint { font-size: .85rem; color: var(--muted); margin-top: 3px; margin-bottom: 12px; }
+
+  input[type="text"], input[type="tel"], input[type="email"], textarea {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: #fbfdff;
+    transition: border-color .15s, box-shadow .15s;
+    margin-top: 10px;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy-2);
+    box-shadow: 0 0 0 3px rgba(29,69,104,.12);
+    background: #fff;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+
+  .err-msg { display: none; color: var(--danger); font-size: .85rem; margin-top: 6px; font-weight: 500; }
+  .card.invalid { border-color: var(--danger); }
+  .card.invalid .err-msg { display: block; }
+
+  /* ── Type checkboxes (big cards) ────── */
+  .type-opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all .15s;
+    background: #fbfdff;
+  }
+  .type-opt:hover { border-color: #b9c9da; }
+  .type-opt input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--navy-2); flex: none; cursor: pointer; }
+  .type-opt.on { border-color: var(--navy-2); background: #eef4fb; box-shadow: 0 0 0 1px var(--navy-2); }
+  .type-opt .t-icon { font-size: 1.5rem; flex: none; }
+  .type-opt .t-label { font-weight: 500; font-size: .97rem; }
+
+  /* ── Region rows ────────────────────── */
+  .region-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 10px;
+    animation: rowIn .25s ease;
+  }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  .county-btn {
+    flex: 1;
+    display: flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line);
+    background: #fbfdff;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font: inherit; font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    color: var(--muted);
+    transition: border-color .15s;
+    min-width: 0;
+  }
+  .county-btn:hover { border-color: #b9c9da; }
+  .county-btn.chosen { color: var(--text); font-weight: 700; }
+  .county-btn .dot { width: 10px; height: 10px; border-radius: 50%; background: #c6d2df; flex: none; }
+  .county-btn .arrow { margin-left: auto; color: #9fb0c1; font-size: .8rem; flex: none; }
+
+  .stepper {
+    display: flex; align-items: center;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fbfdff;
+    overflow: hidden;
+    flex: none;
+  }
+  .stepper button {
+    width: 38px; height: 44px;
+    border: none; background: transparent;
+    font-size: 1.25rem; color: var(--navy-2);
+    cursor: pointer; font-weight: 700;
+    transition: background .1s;
+  }
+  .stepper button:hover { background: #e9f0f8; }
+  .stepper button:disabled { color: #c3cfdc; cursor: default; background: transparent; }
+  .stepper input {
+    width: 46px; height: 44px;
+    border: none; background: transparent;
+    text-align: center; font: inherit; font-weight: 700; font-size: 1.05rem;
+    margin: 0; padding: 0; border-radius: 0;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .stepper input:focus { box-shadow: inset 0 -2px 0 var(--navy-2); }
+  .row-unit { color: var(--muted); font-size: .9rem; flex: none; }
+
+  .row-del {
+    width: 34px; height: 34px; flex: none;
+    border: none; border-radius: 50%;
+    background: transparent; color: #b0bfcf;
+    font-size: 1.15rem; cursor: pointer;
+    transition: all .15s;
+  }
+  .row-del:hover { background: #fdecec; color: var(--danger); }
+
+  .add-btn {
+    margin-top: 14px;
+    width: 100%;
+    border: 2px dashed #b9c9da;
+    background: #f6f9fc;
+    color: var(--navy-2);
+    font: inherit; font-weight: 700; font-size: .97rem;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .add-btn:hover { border-color: var(--navy-2); background: #eef4fb; }
+  .add-btn .plus { font-size: 1.1rem; margin-right: 6px; }
+
+  .region-total {
+    margin-top: 14px;
+    background: #f0f6ee;
+    border: 1px solid #cfe3cb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: .93rem;
+    color: #2c5e3f;
+    display: none;
+  }
+  .region-total.show { display: block; }
+  .region-total b { font-size: 1.1rem; }
+
+  /* ── County picker modal ────────────── */
+  .modal-mask {
+    position: fixed; inset: 0;
+    background: rgba(17,32,48,.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 0;
+  }
+  .modal-mask.open { display: flex; }
+  .picker {
+    background: #fff;
+    width: 100%;
+    max-width: 720px;
+    max-height: 86vh;
+    border-radius: 20px 20px 0 0;
+    overflow-y: auto;
+    animation: sheetUp .28s cubic-bezier(.3,1.1,.4,1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @keyframes sheetUp { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+  @media (min-width: 640px) {
+    .modal-mask { align-items: center; padding: 24px; }
+    .picker { border-radius: 20px; max-height: 82vh; }
+    @keyframes sheetUp { from { transform: translateY(24px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+  .picker-head {
+    position: sticky; top: 0;
+    background: #fff;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 2;
+  }
+  .picker-head h3 { font-size: 1.05rem; color: var(--navy); font-weight: 900; }
+  .picker-close {
+    border: none; background: #eef2f7; color: var(--muted);
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 1rem; cursor: pointer;
+  }
+  .picker-body { padding: 8px 20px 24px; }
+  .rg { margin-top: 14px; }
+  .rg-name {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: .88rem; color: var(--muted);
+    letter-spacing: .08em;
+  }
+  .rg-name::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .rg-name .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    border: 1.5px solid var(--line);
+    background: #fbfdff;
+    border-radius: 99px;
+    padding: 9px 18px;
+    font: inherit; font-size: .97rem; font-weight: 500;
+    cursor: pointer;
+    transition: all .12s;
+    color: var(--text);
+  }
+  .chip:hover { transform: translateY(-1px); }
+  .chip.taken {
+    background: #f0f2f5; color: #b0bcc9; border-color: #e4e9ef;
+    cursor: default; transform: none;
+  }
+  .chip.taken::after { content: " ✓已選"; font-size: .78rem; }
+
+  /* region hover colors */
+  .rg[data-c="north"]   .chip:not(.taken):hover { border-color: var(--r-north);   color: var(--r-north); }
+  .rg[data-c="central"] .chip:not(.taken):hover { border-color: var(--r-central); color: var(--r-central); }
+  .rg[data-c="south"]   .chip:not(.taken):hover { border-color: var(--r-south);   color: var(--r-south); }
+  .rg[data-c="east"]    .chip:not(.taken):hover { border-color: var(--r-east);    color: var(--r-east); }
+  .rg[data-c="island"]  .chip:not(.taken):hover { border-color: var(--r-island);  color: var(--r-island); }
+
+  /* ── Submit ─────────────────────────── */
+  .submit-bar { margin-top: 24px; }
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+    color: #3a2a00;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font: inherit; font-size: 1.1rem; font-weight: 900;
+    letter-spacing: .15em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(217,140,10,.35);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(217,140,10,.45); }
+  .submit-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+  .submit-note { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 12px; }
+  .form-err {
+    display: none;
+    background: #fdecec; border: 1px solid #f2c4c4; color: var(--danger);
+    border-radius: 10px; padding: 12px 16px; margin-top: 14px;
+    font-size: .92rem; font-weight: 500;
+  }
+  .form-err.show { display: block; }
+
+  /* ── Success ────────────────────────── */
+  #successView { display: none; text-align: center; padding: 60px 0 40px; }
+  #successView .ok-ring {
+    width: 88px; height: 88px; margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e7f5ec;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem; color: var(--ok);
+    animation: pop .4s cubic-bezier(.3,1.6,.5,1);
+  }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  #successView h2 { color: var(--navy); font-size: 1.4rem; margin-bottom: 10px; }
+  #successView p { color: var(--muted); font-size: .95rem; max-width: 420px; margin: 0 auto; }
+  #successView .again {
+    margin-top: 26px;
+    display: inline-block;
+    border: 1.5px solid var(--navy-2); color: var(--navy-2);
+    background: #fff;
+    border-radius: 10px; padding: 10px 28px;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+
+  footer { text-align: center; font-size: .78rem; color: #93a5b7; margin-top: 34px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">115年12月23日 正式施行</span>
+    <h1>危險性機械新制納管<br>吊重能力未滿3公噸的塔吊及附掛搭乘設備之移動式起重機<br>預約申請登錄表</h1>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="notice">
+    <p>依據勞動部最新發布之「危險性機械及設備安全檢查規則」修正案，為提升職場與高處作業安全，自 <strong>115年12月23日</strong> 起，吊重能力未滿3公噸之「塔式起重機（塔吊）」，以及「移動式起重機附掛搭乘設備」，將全面納管為危險性機械，必須<strong>申請檢查合格後方可繼續使用</strong>。</p>
+    <p style="margin-top:8px">我們理解新制剛發布，相關的申請細節及配套措施仍在陸續完備中。為免除各位先進與業者對於「不知道如何申請」、「怕錯過緩衝期」的擔憂，特設立此預約通知專區。</p>
+    <p style="margin-top:8px">請在此留下您的聯絡方式。待正式的申辦流程確認後，我們將會第一時間主動將「申請書」及「審查資料一覽表」寄送至您的 email 或登記地址，協助您從容應對新制，順利完成檢查程序！</p>
+    <p style="margin-top:8px">（貼心提醒：新制設有一年緩衝期，自發布日起至115年12月23日正式施行，於正式施行後，若違規使用未經檢查合格之列管機具，將面臨新臺幣5萬元至300萬元之罰鍰，讓我們一起及早準備。）</p>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- 申請種類 -->
+    <div class="card" id="qType">
+      <div class="q-title">申請種類及型式<span class="req">*</span></div>
+      <div class="q-hint">請選擇一項</div>
+      <label class="type-opt">
+        <input type="radio" name="type" value="吊升荷重三公噸以下塔式起重機">
+        <span class="t-icon">🏗️</span>
+        <span class="t-label">吊升荷重三公噸以下塔式起重機</span>
+      </label>
+      <label class="type-opt">
+        <input type="radio" name="type" value="具有搭乘設備供乘載或吊升人員之移動式起重機">
+        <span class="t-icon">🚧</span>
+        <span class="t-label">具有搭乘設備供乘載或吊升人員之移動式起重機（載人小吊車）</span>
+      </label>
+      <div class="err-msg">請至少勾選一項申請種類</div>
+    </div>
+
+    <!-- 單位名稱 -->
+    <div class="card" id="qCompany">
+      <div class="q-title">單位名稱 / 公司行號<span class="req">*</span></div>
+      <input type="text" id="fCompany" placeholder="例：〇〇營造股份有限公司" autocomplete="organization">
+      <div class="err-msg">請填寫單位名稱或公司行號</div>
+    </div>
+
+    <!-- 聯絡人 -->
+    <div class="card" id="qName">
+      <div class="q-title">聯絡人姓名<span class="req">*</span></div>
+      <input type="text" id="fName" placeholder="請輸入姓名" autocomplete="name">
+      <div class="err-msg">請填寫聯絡人姓名</div>
+    </div>
+
+    <!-- 電話 -->
+    <div class="card" id="qPhone">
+      <div class="q-title">聯絡電話 / 手機<span class="req">*</span></div>
+      <input type="tel" id="fPhone" placeholder="例：0912-345-678 或 02-1234-5678" autocomplete="tel">
+      <div class="err-msg">請填寫聯絡電話或手機</div>
+    </div>
+
+    <!-- Email -->
+    <div class="card" id="qEmail">
+      <div class="q-title">聯絡電子郵件 (Email)<span class="req">*</span></div>
+      <input type="email" id="fEmail" placeholder="例：name@example.com" autocomplete="email">
+      <div class="err-msg">請填寫正確的電子郵件格式</div>
+    </div>
+
+    <!-- 設備數量及設置區域（動態縣市列） -->
+    <div class="card" id="qRegion">
+      <div class="q-title">預估需要申請檢查的設備總數量及設置區域<span class="req">*</span></div>
+      <div class="q-hint">請點選設備所在縣市並填寫數量，可按「＋」新增多個縣市，以利相關單位就近聯繫</div>
+      <div id="regionRows"></div>
+      <button type="button" class="add-btn" id="addRowBtn"><span class="plus">＋</span>新增設置縣市</button>
+      <div class="region-total" id="regionTotal"></div>
+      <div class="err-msg">請至少選擇一個縣市並填寫設備數量</div>
+    </div>
+
+    <!-- 其他疑問 -->
+    <div class="card">
+      <div class="q-title">針對本次新制納管，目前是否有其他疑問或需要優先協助之處？</div>
+      <textarea id="fQuestion" placeholder="選填，歡迎留下您的疑問或需求"></textarea>
+    </div>
+
+    <div class="submit-bar">
+      <div class="form-err" id="formErr">部分欄位尚未填寫完整，請往上檢查紅框標示的項目。</div>
+      <button type="submit" class="submit-btn" id="submitBtn">提交登錄</button>
+      <div class="submit-note">送出後資料將登錄至主辦單位系統，請勿於本表單填寫密碼等敏感資訊。</div>
+    </div>
+
+  </form>
+
+  <!-- 成功畫面 -->
+  <div id="successView">
+    <div class="ok-ring">✓</div>
+    <h2>登錄成功！</h2>
+    <p>已收到您的預約申請資料。待正式申辦流程確認後，我們將第一時間把「申請書」及「審查資料一覽表」寄送給您。</p>
+    <button class="again" onclick="location.reload()">再填一份回覆</button>
+  </div>
+
+  <footer>本表單由主辦單位設立之預約通知專區 · 資料僅用於新制申辦通知</footer>
+</div>
+
+<!-- 縣市選擇器 -->
+<div class="modal-mask" id="pickerMask">
+  <div class="picker" role="dialog" aria-modal="true" aria-label="選擇縣市">
+    <div class="picker-head">
+      <h3>📍 選擇設備所在縣市</h3>
+      <button type="button" class="picker-close" id="pickerClose">✕</button>
+    </div>
+    <div class="picker-body" id="pickerBody"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════ 設定：Google 表單中繼站 ═══════════ */
+const GOOGLE_FORM_ACTION =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfzEbRsuVD6c3c1ycXAIQkI6uPnWiTH-DoRgH3owTZraoJukg/formResponse";
+
+const ENTRY = {
+  type:     "entry.1664014982",  // 申請種類及型式（前端單選；Google 端為核取方塊）
+  company:  "entry.273194060",   // 單位名稱 / 公司行號
+  name:     "entry.1860083344",  // 聯絡人姓名
+  phone:    "entry.1273880199",  // 聯絡電話 / 手機
+  email:    "entry.669461344",   // 聯絡電子郵件
+  region:   "entry.1887708853",  // 設備總數量及設置區域（序列化字串）
+  question: "entry.131609384"    // 其他疑問（選填）
+};
+
+/* ═══════════ 縣市資料（依地區分組） ═══════════ */
+const REGIONS = [
+  { key: "north",   name: "北部", color: "var(--r-north)",
+    counties: ["臺北市","新北市","基隆市","桃園市","新竹市","新竹縣","宜蘭縣"] },
+  { key: "central", name: "中部", color: "var(--r-central)",
+    counties: ["苗栗縣","臺中市","彰化縣","南投縣","雲林縣"] },
+  { key: "south",   name: "南部", color: "var(--r-south)",
+    counties: ["嘉義市","嘉義縣","臺南市","高雄市","屏東縣"] },
+  { key: "east",    name: "東部", color: "var(--r-east)",
+    counties: ["花蓮縣","臺東縣"] },
+  { key: "island",  name: "離島", color: "var(--r-island)",
+    counties: ["澎湖縣","金門縣","連江縣"] }
+];
+const countyColor = {};
+REGIONS.forEach(r => r.counties.forEach(c => countyColor[c] = r.color));
+
+/* ═══════════ 動態縣市列 ═══════════ */
+const rowsEl   = document.getElementById("regionRows");
+const totalEl  = document.getElementById("regionTotal");
+let rowSeq = 0;
+let pickingRow = null; // 目前開啟選擇器的 row 元素
+
+function selectedCounties() {
+  return [...rowsEl.querySelectorAll(".county-btn")].map(b => b.dataset.county).filter(Boolean);
+}
+
+function addRow(focusPicker) {
+  const row = document.createElement("div");
+  row.className = "region-row";
+  row.dataset.id = ++rowSeq;
+  row.innerHTML = `
+    <button type="button" class="county-btn">
+      <span class="dot"></span><span class="c-name">選擇縣市</span><span class="arrow">▼</span>
+    </button>
+    <div class="stepper">
+      <button type="button" class="minus" aria-label="減少">−</button>
+      <input type="number" class="qty" value="1" min="1" max="999" inputmode="numeric">
+      <button type="button" class="plus" aria-label="增加">＋</button>
+    </div>
+    <span class="row-unit">座</span>
+    <button type="button" class="row-del" aria-label="刪除此列">🗑</button>`;
+  rowsEl.appendChild(row);
+
+  const btn = row.querySelector(".county-btn");
+  const qty = row.querySelector(".qty");
+
+  btn.addEventListener("click", () => openPicker(row));
+  row.querySelector(".minus").addEventListener("click", () => { qty.value = Math.max(1, (+qty.value || 1) - 1); updateTotal(); });
+  row.querySelector(".plus").addEventListener("click",  () => { qty.value = Math.min(999, (+qty.value || 0) + 1); updateTotal(); });
+  qty.addEventListener("input", updateTotal);
+  qty.addEventListener("blur", () => { if (!+qty.value || +qty.value < 1) qty.value = 1; updateTotal(); });
+  row.querySelector(".row-del").addEventListener("click", () => {
+    row.remove();
+    if (!rowsEl.children.length) addRow(false); // 至少保留一列
+    updateTotal();
+  });
+
+  updateTotal();
+  if (focusPicker) openPicker(row);
+}
+
+function updateTotal() {
+  const items = [...rowsEl.querySelectorAll(".region-row")]
+    .map(r => ({ county: r.querySelector(".county-btn").dataset.county, qty: +r.querySelector(".qty").value || 0 }))
+    .filter(i => i.county && i.qty > 0);
+  if (items.length) {
+    const total = items.reduce((s, i) => s + i.qty, 0);
+    totalEl.innerHTML = `📊 共 <b>${items.length}</b> 個縣市，設備總計 <b>${total}</b> 座`;
+    totalEl.classList.add("show");
+  } else {
+    totalEl.classList.remove("show");
+  }
+}
+
+function serializeRegions() {
+  const items = [...rowsEl.querySelectorAll(".region-row")]
+    .map(r => ({ county: r.querySelector(".county-btn").dataset.county, qty: +r.querySelector(".qty").value || 0 }))
+    .filter(i => i.county && i.qty > 0);
+  if (!items.length) return "";
+  const total = items.reduce((s, i) => s + i.qty, 0);
+  return items.map(i => `${i.county}${i.qty}座`).join("、") + `（總計${total}座）`;
+}
+
+/* ═══════════ 縣市選擇器 ═══════════ */
+const mask = document.getElementById("pickerMask");
+const pickerBody = document.getElementById("pickerBody");
+
+function openPicker(row) {
+  pickingRow = row;
+  const taken = selectedCounties().filter(c => c !== row.querySelector(".county-btn").dataset.county);
+  pickerBody.innerHTML = REGIONS.map(rg => `
+    <div class="rg" data-c="${rg.key}">
+      <div class="rg-name"><span class="dot" style="background:${rg.color}"></span>${rg.name}</div>
+      <div class="chips">
+        ${rg.counties.map(c => `<button type="button" class="chip ${taken.includes(c) ? "taken" : ""}" data-county="${c}">${c}</button>`).join("")}
+      </div>
+    </div>`).join("");
+  mask.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closePicker() {
+  mask.classList.remove("open");
+  document.body.style.overflow = "";
+  pickingRow = null;
+}
+pickerBody.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip || chip.classList.contains("taken") || !pickingRow) return;
+  const county = chip.dataset.county;
+  const btn = pickingRow.querySelector(".county-btn");
+  btn.dataset.county = county;
+  btn.classList.add("chosen");
+  btn.querySelector(".c-name").textContent = county;
+  btn.querySelector(".dot").style.background = countyColor[county];
+  document.getElementById("qRegion").classList.remove("invalid");
+  closePicker();
+  updateTotal();
+});
+document.getElementById("pickerClose").addEventListener("click", closePicker);
+mask.addEventListener("click", e => { if (e.target === mask) closePicker(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && mask.classList.contains("open")) closePicker(); });
+
+document.getElementById("addRowBtn").addEventListener("click", () => addRow(true));
+addRow(false); // 初始一列
+
+/* ═══════════ 申請種類卡片樣式（單選） ═══════════ */
+document.querySelectorAll(".type-opt input").forEach(rb => {
+  rb.addEventListener("change", () => {
+    document.querySelectorAll(".type-opt").forEach(opt =>
+      opt.classList.toggle("on", opt.querySelector("input").checked));
+    if (rb.checked) document.getElementById("qType").classList.remove("invalid");
+  });
+});
+
+/* ═══════════ 驗證與送出 ═══════════ */
+const form = document.getElementById("mainForm");
+
+function validate() {
+  let ok = true;
+  const mark = (id, bad) => {
+    document.getElementById(id).classList.toggle("invalid", bad);
+    if (bad) ok = false;
+  };
+  mark("qType", !document.querySelector(".type-opt input:checked"));
+  mark("qCompany", !document.getElementById("fCompany").value.trim());
+  mark("qName", !document.getElementById("fName").value.trim());
+  mark("qPhone", !document.getElementById("fPhone").value.trim());
+  const email = document.getElementById("fEmail").value.trim();
+  mark("qEmail", !EMAIL_RE.test(email));
+  mark("qRegion", !serializeRegions());
+  return ok;
+}
+
+// 即時解除紅框
+["fCompany","fName","fPhone"].forEach(id => {
+  document.getElementById(id).addEventListener("input", e => {
+    e.target.closest(".card").classList.remove("invalid");
+  });
+});
+
+// Email 即時格式檢核
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailInput = document.getElementById("fEmail");
+emailInput.addEventListener("blur", () => {
+  const v = emailInput.value.trim();
+  document.getElementById("qEmail").classList.toggle("invalid", v !== "" && !EMAIL_RE.test(v));
+});
+emailInput.addEventListener("input", () => {
+  if (EMAIL_RE.test(emailInput.value.trim())) document.getElementById("qEmail").classList.remove("invalid");
+});
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const errBar = document.getElementById("formErr");
+  if (!validate()) {
+    errBar.classList.add("show");
+    document.querySelector(".card.invalid")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  errBar.classList.remove("show");
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "送出中…";
+
+  const data = new URLSearchParams();
+  document.querySelectorAll(".type-opt input:checked").forEach(cb => data.append(ENTRY.type, cb.value));
+  data.append(ENTRY.company,  document.getElementById("fCompany").value.trim());
+  data.append(ENTRY.name,     document.getElementById("fName").value.trim());
+  data.append(ENTRY.phone,    document.getElementById("fPhone").value.trim());
+  data.append(ENTRY.email,    document.getElementById("fEmail").value.trim());
+  data.append(ENTRY.region,   serializeRegions());
+  const q = document.getElementById("fQuestion").value.trim();
+  if (q) data.append(ENTRY.question, q);
+
+  try {
+    await fetch(GOOGLE_FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: data.toString()
+    });
+    form.style.display = "none";
+    document.querySelector(".notice").style.display = "none";
+    document.getElementById("successView").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "提交登錄";
+    errBar.textContent = "網路連線異常，請稍後再試一次。";
+    errBar.classList.add("show");
+  }
+});
+</script>
+</body>
+</html>
